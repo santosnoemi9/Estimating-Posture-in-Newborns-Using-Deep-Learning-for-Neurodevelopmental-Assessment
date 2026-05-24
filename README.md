@@ -22,7 +22,7 @@ Omar Piña Ramírez [omar.pina@inper.gob.mx](Email)
 |  ├── paddingResize.ipynb
 ├── DeepLabCut
 |  ├── createDLCproject.py
-|  ├── entrenarEvaluar.py
+|  ├── entrenarDLC.py
 |  ├── cambiarConfig.py
 |  ├── dlcKalman.py
 ```
