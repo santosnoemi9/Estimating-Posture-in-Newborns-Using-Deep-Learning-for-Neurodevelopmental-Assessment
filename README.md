@@ -1,59 +1,127 @@
 # Estimating Posture in Newborns Using Deep Learning for Neurodevelopmental Assessment
+
 ---
-Body motion analysis using pose estimation is a promising
-tool for the clinical study of neonatal development. Our work evaluates
-the use of DeepLabCut for keypoint detection in videos of newborns. The proposed approach aims to develop
-a tool applicable in uncontrolled clinical settings, which is why a dataset
-of YouTube videos with annotations by specialists was used, according
-to the original source. The videos used in this study were collected from
-publicly available YouTube sources.
-<img width="640" height="360" alt="385_57 (1)" src="https://github.com/user-attachments/assets/62c7fd55-fef5-4145-9e83-964715ca6285" />
---------
-## Project contributors
-Noemí García Santos [s.gar.noemi@gmailcom](Email) <br>
-Jorge Luis Pérez González [jorge.perez@iimas.unam.mx](Email) <br>
-Omar Piña Ramírez [omar.pina@inper.gob.mx](Email)
+
+## Overview
+
+Body motion analysis using pose estimation is a promising tool for the clinical study of neonatal development.  
+This work evaluates the use of DeepLabCut for keypoint detection in videos of newborns.
+
+The proposed approach aims to develop a tool applicable in uncontrolled clinical settings. Therefore, a dataset composed of YouTube videos annotated by specialists was used according to the original source. All videos employed in this study were collected from publicly available YouTube sources.
+
+<p align="center">
+  <img width="640" height="360" alt="Example frame"
+  src="https://github.com/user-attachments/assets/62c7fd55-fef5-4145-9e83-964715ca6285" />
+</p>
+
 ---
-## Directory structure
-```
+
+## Project Contributors
+
+- **Noemí García Santos**  
+  s.gar.noemi@gmail.com
+
+- **Jorge Luis Pérez González**  
+  jorge.perez@iimas.unam.mx
+
+- **Omar Piña Ramírez**  
+  omar.pina@inper.gob.mx
+
+---
+
+## Directory Structure
+
+```text
 ├── videos
-|  ├── DLCformat.py
-|  ├── doawnloadandcut.ipynb
-|  ├── paddingResize.ipynb
+│   ├── DLCformat.py
+│   ├── downloadandcut.ipynb
+│   ├── paddingResize.ipynb
+│
 ├── DeepLabCut
-|  ├── createDLCproject.py
-|  ├── entrenarDLC.py
-|  ├── cambiarConfig.py
-|  ├── dlcKalman.py
+│   ├── createDLCproject.py
+│   ├── entrenarDLC.py
+│   ├── cambiarConfig.py
+│   ├── dlcKalman.py
 ```
 
 ---
+
 ## Contribution
-Our work evaluates the fine-tuning of DLC for neonatal pose estimation using videos obtained from public platforms, intended solely for research purposes. By incorporating data recorded under heterogeneous conditions (e.g., different camera types and variable backgrounds), the approach reflects scenarios that are less standardized than those typically reported in prior work. To ensure a robust evaluation, frames from the same video were strictly kept separate across training, validation, and test partitions.<br>Furthermore, temporal post-processing was integrated through a Kalman filter adapted to model likelihood.
+
+This work evaluates the fine-tuning of DeepLabCut for neonatal pose estimation using videos obtained from public platforms intended exclusively for research purposes.
+
+By incorporating data recorded under heterogeneous conditions (e.g., different camera types and variable backgrounds), the proposed approach reflects less standardized scenarios than those typically reported in previous studies.
+
+To ensure a robust evaluation, frames from the same video were strictly separated across training, validation, and test partitions.
+
+Additionally, temporal post-processing was incorporated using a Kalman filter adapted to model prediction likelihoods.
+
 ---
-## Data
-We used the dataset presented by [Chambers et al. (2020)](https://doi.org/10.1109/TNSRE.2020.3029121), which comprises video recordings of newborns obtained from YouTube. URLs of videos are provided in their [GitHub repository](https://github.com/cchamber/Infant_movement_assessment).<br>From the original repository, 95 videos were available for download; however, only 59 could be retrieved. Subsequently, videos featuring more than one newborn and those lacking complete frame-by-frame annotations were discarded. As a result, the final dataset consisted of 27 videos corresponding to 26 different newborns, with only two videos belonging to the same infant.<br>
+
+## Dataset
+
+The dataset used in this study was originally presented by [Chambers et al. (2020)](https://doi.org/10.1109/TNSRE.2020.3029121), and consists of video recordings of newborns collected from YouTube.
+
+The original video URLs are available in their [GitHub repository](https://github.com/cchamber/Infant_movement_assessment).
+
+From the original repository, 95 videos were initially available for download. However, only 59 could be successfully retrieved. Videos containing multiple newborns or incomplete frame-by-frame annotations were excluded.
+
+The final dataset consisted of:
+
+- 27 videos
+- 26 different newborns
+- only two videos belonging to the same infant
+
+### Dataset Split
+
 The dataset was partitioned at the video level to avoid temporal overlap:
-80% (21 videos) were allocated for training, 10% (3 videos) for validation, and
-10% (3 videos) for testing using a held-out set.
-Regarding anatomical landmarks, almost all points of interest were
-considered except for the eyes, ears, and nose. This selection resulted in 13 body
-parts with higher annotation completeness and greater relevance for the
-study of neonatal movements. Only frames with complete annotations for these
-selected landmarks were included.
-In total, 9,552 frames were used for training, 741 frames for validation, and
-351 frames for testing. All frames were resized and padded to standardize input
-dimensions at 500 × 500 pixels. Landmark coordinates were scaled accordingly
-to maintain proportionality across the dataset.
+
+- **80%** (21 videos) for training
+- **10%** (3 videos) for validation
+- **10%** (3 videos) for testing
+
+### Anatomical Landmarks
+
+Most anatomical landmarks were considered except for:
+
+- eyes
+- ears
+- nose
+
+This resulted in 13 body parts with higher annotation completeness and greater relevance for neonatal movement analysis.
+
+Only frames with complete annotations for these selected landmarks were included.
+
+### Final Dataset Statistics
+
+- **9,552** training frames
+- **741** validation frames
+- **351** testing frames
+
+All frames were resized and padded to standardized dimensions of **500 × 500 pixels**. Landmark coordinates were scaled accordingly to preserve proportionality.
+
 ---
+
 ## Ethical Considerations
-This study was conducted as a retrospective data analysis using publicly
-available video recordings obtained from YouTube. All videos were accessed
-solely for research purposes, in accordance with the terms of use of the platform.
-To mitigate privacy risks, strict non-redistribution policies were enforced, and
-no personally identifiable information was collected or processed. The validity of the samples as representative of healthy neonatal movement
-was confirmed by expert physical therapists, as established in the original
-dataset 
-------
-## Acknowledgement
-We thank the UNAM-PAPIIT IN102626 program and the Postgraduate Posgrado en Ciencia e Ingeneria de la Computacion (PCIC).
+
+This study was conducted as a retrospective data analysis using publicly available YouTube videos.
+
+All videos were accessed exclusively for research purposes and in accordance with the platform’s terms of use.
+
+To mitigate privacy risks:
+
+- strict non-redistribution policies were enforced
+- no personally identifiable information was collected or processed
+
+The validity of the samples as representative of healthy neonatal movement was previously confirmed by expert physical therapists in the original dataset.
+
+---
+
+## Acknowledgements
+
+We thank:
+
+- **UNAM-PAPIIT IN102626**
+- **Posgrado en Ciencia e Ingeniería de la Computación (PCIC)**
+
+for their support in this work.
