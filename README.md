@@ -41,6 +41,7 @@ The proposed approach aims to develop a tool applicable in uncontrolled clinical
 │   ├── createDLCproject.py
 │   ├── entrenarDLC.py
 │   ├── cambiarConfig.py
+│   ├── evaluar.py
 ```
 
 ---
